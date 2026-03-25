@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Location Map</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+    }
+    iframe {
+      width: 50%;
+      height: 200px;
+      border: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Your Current Location</h2>
+<p id="status">Getting location...</p>
+
+<div id="map"></div>
+
+<script>
+window.onload = function () {
+  const statusText = document.getElementById("status");
+  const mapDiv = document.getElementById("map");
+
+  if (!navigator.geolocation) {
+    statusText.innerText = "Geolocation not supported.";
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+
+      statusText.innerText = `Lat: ${lat}, Lon: ${lon}`;
+
+      mapDiv.innerHTML = `
+        <iframe
+          src="https://maps.google.com/maps?q=${lat},${lon}&z=15&output=embed">
+        </iframe>
+      `;
+    },
+    (err) => {
+      statusText.innerText = "Location access denied or unavailable.";
+      console.error(err);
+    }
+  );
+};
+</script>
+
+</body>
+</html>
+   
+navigator.geolocation.getCurrentPosition((position) => {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+
+    const locationLink = `https://www.google.com/maps?q=${lat},${lon}`;
+
+    message += `\nMy location: ${locationLink}`;
+
+    sendEmergencySMS(message);
+});
+async function sendEmergencySMS(message) {
+
+ const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = contactsHTML;
+
+    const numbers = [];
+    tempDiv.querySelectorAll("li").forEach(li => {
+        const text = li.firstChild.textContent;
+        const phone = text.split(" - ")[1];
+        if (phone) numbers.push(phone.trim());
+    });
+
+    if (numbers.length === 0) {
+        alert("No valid phone numbers!");
+        return;
+    }
+    try {
+        const res = await fetch('http://localhost:3000/send-sms', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                numbers: numbers,
+                message: message
+            })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+            alert("🚨 Emergency SMS Sent!");
+        } else {
+            alert("Failed: " + data.error);
+        }
+
+    } catch (err) {
+        alert("Error sending SMS");
+    }
+}

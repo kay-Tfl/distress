@@ -1,0 +1,466 @@
+body{
+    background-image: url(pic1.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    margin: 0;
+    color: white;
+    transition: background-image 1s ease;
+
+}
+/*navigation bar section*/
+nav{
+    position: absolute;
+    margin-top: 2%;
+    padding: 10px;
+    top: 0;
+    border: 1px solid white;
+    box-shadow: 3px 3px 3px black;
+    text-align: center;
+    width: 80%;
+    border-radius: 40px;
+    background-color: transparent;
+    backdrop-filter: blur(50px);
+    transition: all 0.5s ease;
+    
+}
+nav li{
+    list-style: none;
+    font-size: 1rem;
+    display: inline;
+    padding: 20px;
+    transition: all 0.4s ease;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+li>i{
+    margin-right: 0.8%;
+    font-size: larger;
+}
+ul li:hover{
+    cursor: pointer;
+}
+ul:hover li{
+    filter: blur(3px);
+    opacity: 0.9;
+  }
+  ul li:hover{
+    filter: blur(0px);
+    opacity: 1;
+    color: red;
+  }
+  ul>a{
+    text-decoration: none;
+    color: white;
+  }
+  /*End of navigation bar section*/
+.body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: transparent;
+    backdrop-filter: blur(5px);
+  }
+  
+/* button section*/
+  #mainBtn{
+    padding: 5px;
+    margin-top: 10%;
+    outline: none;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    font-size: 2rem;
+    color: white;
+    background-color: rgba(255, 0, 0, 0.731);
+    border: 2px solid white;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  #mainBtn:hover {
+    background-color: rgb(207, 4, 4);
+    transform: translateY(5px) scale(1.05); 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  }
+  
+ #mainBtn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  
+/* instructions dialog styling */
+.instructionsSection, .contactSection, .addContactSection {
+  display: none;
+    position: fixed;
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+     background-color: rgba(255, 255, 255, 0.886);
+    color: black;
+    padding: 24px 28px;
+    border: 2px solid red;
+    border-radius: 28px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    box-shadow: 0 8px 25px rgb(207, 4, 4);
+    max-width: 90%;
+    width: 420px;
+    line-height: 1.45;
+    transition: all 0.4s ease;
+}
+.instructionsSection h1, .contactSection h1, .addContactSection h1 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    color: red;
+    text-align: center;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.sectionHeader h1 {
+    margin: 0;
+    flex: 1;
+    text-align: center;
+}
+
+.closeBtn {
+    color: red;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 5px;
+}
+
+.closeBtn:hover {
+    transform: scale(1.2);
+    color: #ff6666;
+}
+/* addcontact dialog styling */
+.inputWrapper {
+    position: relative;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.inputWrapper i {
+    position: absolute;
+    left: 12px;
+    color: white;
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+.contactForm input {
+    width: 100%;
+    padding: 12px 15px 12px 40px;
+    margin-bottom: 0;
+    border: 2px solid #555;
+    border-radius: 8px;
+    background-color: rgba(50, 50, 50, 0.9);
+    color: #f5f5f5;
+    font-size: 1rem;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.contactForm input::placeholder {
+    color: #aaa;
+}
+
+.contactForm input:focus {
+    outline: none;
+    border-color: red;
+    background-color: rgba(60, 60, 60, 0.95);
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.contactForm input:hover {
+    border-color: #999;
+}
+
+#addContactBtn {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 15px;
+    border: 2px solid red;
+    border-radius: 8px;
+    background-color: rgba(255, 0, 0, 0.2);
+    color: #f5f5f5;
+    font-size: 1rem;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#addContactBtn:hover {
+    background-color: rgba(255, 0, 0, 0.4);
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.6);
+    transform: translateY(-2px);
+}
+
+#addContactBtn:active {
+    transform: translateY(0);
+    background-color: rgba(255, 0, 0, 0.5);
+}
+.add{
+    width: 50%;
+    background-color: black;
+}
+#closeAddContactBtn{
+    margin-left: 15%;
+}
+#listContainer{
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+#listContainer li{
+    padding: 8px;
+    border-bottom: 1px solid #555;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#listContainer li:last-child {
+    border-bottom: none;
+}
+#listContainer li .deleteBtn {
+    background-color: black;
+    border: none;
+    color: #f5f5f5;
+    padding: 5px 8px;
+    border-radius: 5px;
+    color: #f5f5f5;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#normalDialog{
+    width: 50%;
+    height: 50%;
+    border-radius: 30px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    border: 2px solid red;
+    background-color: rgba(255, 255, 255, 0.886);
+}
+/* simple dialog styling */
+#dialogContent{
+    position: absolute;
+    left: 0;
+    margin-top: 0%;
+    padding-top: 5%;
+    width: 50%;
+    height: 100%;
+    border: none;
+    text-align: center;
+    background-color: transparent;
+}
+#dialogContent h2, #complexDialog h2{
+    color: red;
+}
+#dialogContent p{
+    text-align: center;
+    margin-top: 10%;
+}
+#sendImmediateBtn{
+    padding: 10px 20px;
+    border: 2px solid white;
+    border-radius: 8px;
+    background-color: rgba(255, 0, 0, 0.9);
+    color: #f5f5f5;
+    font-size: 1rem;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#sendImmediateBtn:hover {
+    background-color: rgb(207, 4, 4);
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.6);
+    transform: translateY(-2px);
+}
+#sendImmediateBtn:active {
+    transform: translateY(0);
+    background-color: rgba(255, 0, 0, 0.5);
+}
+/* complex dialog styling */
+#complexDialog{
+    position: absolute;
+    right: 0;
+    width: 50%;
+    margin-top: 0%;
+    padding-top: 5%;
+    height: 100%;
+    border-left: 1px solid gray;
+    background-color: transparent;
+    text-align: center;
+}
+
+#problemSelect{
+    width: 80%;
+    margin-top: 5%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 2px solid #555;
+    border-radius: 8px;
+    background-color: rgba(50, 50, 50, 0.795);
+    color: #f5f5f5;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    transition: all 0.3s ease;
+}
+#problemSelect:hover {
+    border-color: #999;
+}
+#problemSelect:focus {
+    outline: none;
+    border-color: red;
+    background-color: rgba(60, 60, 60, 0.95);
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+#sendComplexBtn{
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: 2px solid white;
+    border-radius: 8px;
+    background-color: rgba(255, 0, 0, 0.9);
+    color: #f5f5f5;
+    font-size: 1rem;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+/* =========================
+   📱 MOBILE (0px - 600px)
+   ========================= */
+@media (max-width: 600px) {
+
+  nav {
+    width: 95%;
+    font-size: 0.8rem;
+    padding: 5px;
+  }
+
+  nav li {
+    padding: 10px;
+    font-size: 0.8rem;
+  }
+
+  #mainBtn {
+    width: 200px;
+    height: 200px;
+    font-size: 1.3rem;
+    margin-top: 40%;
+  }
+
+  .instructionsSection,
+  .contactSection,
+  .addContactSection {
+    width: 90%;
+    padding: 15px;
+  }
+
+  #normalDialog {
+    width: 95%;
+    height: auto;
+  }
+
+  #dialogContent,
+  #complexDialog {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border: none;
+  }
+
+  #complexDialog {
+    border-top: 1px solid gray;
+  }
+
+  #problemSelect {
+    width: 90%;
+  }
+
+  #sendComplexBtn,
+  #sendImmediateBtn {
+    width: 90%;
+  }
+
+  #listContainer {
+    max-height: 150px;
+  }
+}
+
+
+/* =========================
+   📲 TABLET (601px - 1024px)
+   ========================= */
+@media (max-width: 1024px) {
+
+  nav {
+    width: 90%;
+  }
+
+  #mainBtn {
+    width: 280px;
+    height: 280px;
+    font-size: 1.6rem;
+  }
+
+  #normalDialog {
+    width: 90%;
+    height: auto;
+  }
+
+  #dialogContent,
+  #complexDialog {
+    width: 100%;
+    position: relative;
+  }
+
+  #complexDialog {
+    border-left: none;
+    border-top: 1px solid gray;
+  }
+
+  .instructionsSection,
+  .contactSection,
+  .addContactSection {
+    width: 80%;
+  }
+}
+
+
+/* =========================
+   🖥️ SMALL LAPTOP FIX
+   ========================= */
+@media (max-width: 1200px) {
+  #mainBtn {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+
+/* =========================
+   🌍 UNIVERSAL FIXES
+   ========================= */
+body {
+  background-size: cover; /* better than 100% */
+}
+
+/* Prevent overflow issues */
+* {
+  box-sizing: border-box;
+}
+
+/* Make text scale better */
+html {
+  font-size: 16px;
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distress Signal</title>
+    <link rel="stylesheet"href="distress.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <div class="body">
+    <nav>
+        <ul>
+            <li id="instructionsBtn"><i class="fa-solid fa-house"></i>Instructions</li>
+            <li id="emergencyContactBtn"><i class="fa-solid fa-user"></i>Emergency Contact</li>
+            <li id="viewAddedContactsBtn"><i class="fa-solid fa-address-book"></i>View Added Contacts</li>
+        </ul>
+    </nav>
+  <div>
+        <button type="submit"id="mainBtn">Emergency Button</Button>
+             
+            <dialog id="normalDialog">
+                <div id="dialogContent">
+               
+                <h2> <i class="fa-solid fa-xmark" id="closeNormalDialogBtn"></i> Emergency Alert Sent</h2>
+                
+                <p>Send an SMS message attached with your location to all saved emergency contact(offline)</p>  
+                 <button type="submit"id="sendImmediateBtn"onclick="sendEmergencyAlert()">Send Immediately</button>
+                 </div>
+
+                 <div id="complexDialog">
+                   <h2>Specify Your Problem</h2>
+                <select id="problemSelect">
+                    <option value="Police Case">Security sector</option>
+                    <option value="Health Problem">Health sector</option>
+                    <option value="Disaster/Accidents">Disaster/Accidents</option>
+                </select><br>
+              <button type="submit" id="sendComplexBtn">Send Emergency Message</button>
+               </div>
+
+            </dialog>
+          </div>
+            <div class="addContactSection">
+            <h1><i class="fa-solid fa-address-book"></i>  Added Contacts <i class="fa-solid fa-xmark" id="closeAddContactBtn"></i></h1>
+            <hr>
+            <ol id="listContainer">
+
+            </ol>
+            </div>
+            <div class="instructionsSection">
+                <h1><i class="fa-brands fa-readme"></i> Instructions</h1>
+                <div>
+                    <ol>
+                        <li>Tap the your emergency contacts to add new contacts.</li><br>
+                        <li>Press the Emergency button incase of an emergency. On pressing the button, 
+                            an SOS messsage along with the link of your CURRENT LOCATION on google maps
+                            will be sent as an SMS to your added emergency contacts</li><br>
+                            <li>We recommend you to always keep your GPS turned ON so that your
+                                device has enough information in case of an emergency. </li><br>
+
+                            
+                    </ol>
+                </div>
+            </div>
+            <div class="contactSection">
+                <div class="sectionHeader">
+                    <h1><i class="fa-solid fa-user"></i> Emergency Contact</h1>
+                    <i class="fa-solid fa-xmark closeBtn" id="closeContactBtn"></i>
+                </div>
+                <div class="contactForm">
+                    <div class="inputWrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="name" placeholder="Enter Name" name="name">
+                    </div>
+                    <div class="inputWrapper">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="text" id="phone" placeholder="Phone Number(with country code +233)"name="number">
+                    </div>
+                    <button id="addContactBtn">Add Contact</button>
+                </div>
+         
+    </div>
+</html>
+  <script src="distress.js"></script>  
+</body>
+</html>

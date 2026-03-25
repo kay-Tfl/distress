@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Signal</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        padding: 30px;
+        background-image: url(pic2.png);
+         background-position: center;
+        background-size: 100%;
+        background-repeat: no-repeat;
+        height: 100vh;
+    }
+    i{
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 35px;
+        border: 2px solid red;
+        padding: 10px;
+        border-radius: 10px;
+        color: wheat;
+    }
+    #health{
+     position: absolute;
+     top: 50%; 
+     left: 50%;
+     transform: translate(-50%, -50%);
+     background-color: rgba(255, 255, 255, 0.758);
+    color: black;
+    padding: 24px 28px;
+    border: 2px solid red;
+    border-radius: 28px;
+    }   
+    form{
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    h1{
+        text-align: center;
+        color: red;
+    }
+    ul{
+        list-style-type: none;
+        padding: 0;
+    }
+    li{
+        margin-bottom: 15px;
+    }
+    select,
+    input[type="text"],
+    textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    select:focus,
+    input[type="text"]:focus,
+    textarea:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+     textarea {
+            height: 50px;
+            resize: vertical;
+        }
+        .iframe-container { 
+        position: relative;
+        width: 100%;
+        padding-bottom: 10%; /* 16:9 aspect ratio */
+        height: 0;
+    }
+    .iframe-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+    button {
+        display: block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        background-color: red;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+     <a href="index.html"> <i class="fa-solid fa-arrow-left" id="return"></i></a>
+    <div id="health">
+         <form action="health.html" method="get">
+    <h1>Health Sector</h1>
+   
+        <ul>
+          <li>Send an image or a video:<input type="file" name="document" accept=".pdf,.doc,.docx"></li>
+          <li>Describe your problem in detail:<select required name="problemType">
+          <option value="Medical Emergency">Medical Emergency</option>
+          <option value="Mental Health Crisis">Mental Health Crisis</option>
+          <option value="Other Health Issues">Other Health Issues</option>
+           </select></li>
+           <li>Enter your contact number:<input type="text" name="contact" placeholder="Enter your contact number"></li>
+           <li><p id="status">Your location...</p>  <div id="map" name="map"></div></li>
+           <li>Provide any additional information that may be helpful:<textarea name="additionalInfo" placeholder="Additional information"></textarea></li>
+         </ul>
+         <button type="submit">Submit</button>
+     </form>
+    </div>
+
+
+    <script>
+        // JavaScript to get user's location and display it on a map
+        window.onload = function () {
+            const statusText = document.getElementById("status");
+            const mapDiv = document.getElementById("map");
+
+            if (!navigator.geolocation) {
+                statusText.innerText = "Geolocation not supported.";
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude;
+                    const lon = pos.coords.longitude;
+
+                    statusText.innerText = `Lat: ${lat}, Lon: ${lon}`;
+
+                    mapDiv.innerHTML = `
+                        <div class="iframe-container">
+                            <iframe
+                                src="https://maps.google.com/maps?q=${lat},${lon}&z=15&output=embed">
+                            </iframe>
+                        </div>
+                    `;
+                },
+                (err) => {
+                    statusText.innerText = "Location access denied or unavailable.";
+                    console.error(err);
+                }
+            );
+        };
+    </script>
+</body>
+</html>

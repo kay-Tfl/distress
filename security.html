@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Sector</title>
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        padding: 30px;
+        background-image: url(pic1.png);
+         background-position: center;
+        background-size: 100%;
+        background-repeat: no-repeat;
+        height: 100vh;
+    }
+    i{
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 35px;
+        border: 2px solid red;
+        padding: 10px;
+        border-radius: 10px;
+        color: wheat;
+    }
+    form{
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    #security{
+     position: absolute;
+     top: 50%; 
+     left: 50%;
+     transform: translate(-50%, -50%);
+     background-color: rgba(255, 255, 255, 0.758);
+    color: black;
+    padding: 24px 28px;
+    border: 2px solid red;
+    border-radius: 28px;
+    }
+    h1{
+        text-align: center;
+        color: red;
+    }
+    ul{
+        list-style-type: none;
+        padding: 0;
+    }
+    li{
+        margin-bottom: 15px;
+    }
+    select,
+    input[type="text"],
+    textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    select:focus,
+    input[type="text"]:focus,
+    textarea:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+     textarea {
+        height: 50px;
+        resize: vertical;
+    }
+    .iframe-container {
+        position: relative;
+        width: 100%;
+        padding-bottom: 10%; /* 16:9 aspect ratio */
+        height: 0;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        background-color: red;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: darkred;
+    }
+</style>
+</head>
+
+<body>
+     <a href="index.html"> <i class="fa-solid fa-arrow-left" id="return"></i></a>
+  <div id="security">
+    <form action="security.html" method="get">
+        <h1>Security Sector</h1>
+        <ul>
+          <li>Send an image or a video:<input type="file" name="document" accept=".pdf,.doc,.docx" required></li>
+          <li>Describe your problem in detail:<select required name="problemType">
+    <option value="police case">Theft/Armed Robbery</option>
+    <option value="health problem">Assault/Physical Violence</option>
+    <option value="domestic violence">Domestic Violence</option>
+    <option value="sexual harassment">Sexual Harassment/Assault</option>
+    <option value="kidnapping">Kidnapping</option>
+    <option value="missing person">Missing Person</option>
+    <option value="cybercrime">Cybercrime</option>
+    <option value="traffic safety">Traffic Safety</option>
+    
+
+    <option value="Riot">Riot</option>
+          </select></li>
+          <li>Enter your contact number:<input type="text" name="contact" placeholder="Enter your contact number"></li>
+          <li><p id="status">Your location...</p>  <div id="map" name="map"></div></li>
+          <li>Provide any additional information that may be helpful:<textarea name="additionalInfo" placeholder="Additional information"></textarea></li>
+        </ul>
+
+      <button type="submit">Go to Security Sector</button>
+    </form>
+    </div>
+
+
+
+
+
+
+
+
+    <script>
+window.onload = function () {
+  const statusText = document.getElementById("status");
+  const mapDiv = document.getElementById("map");
+
+  if (!navigator.geolocation) {
+    statusText.innerText = "Geolocation not supported.";
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+
+      statusText.innerText = `Lat: ${lat}, Lon: ${lon}`;
+
+      mapDiv.innerHTML = `
+        <iframe
+          src="https://maps.google.com/maps?q=${lat},${lon}&z=15&output=embed">
+        </iframe>
+      `;
+    },
+    (err) => {
+      statusText.innerText = "Location access denied or unavailable.";
+      console.error(err);
+    }
+  );
+};
+</script>
+</body>
+</html>
